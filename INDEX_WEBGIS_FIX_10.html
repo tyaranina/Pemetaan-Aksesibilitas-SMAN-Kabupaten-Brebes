@@ -1,0 +1,1095 @@
+<html lang="en"><head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+        <link rel="stylesheet" href="css/L.Control.Locate.min.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title>Pemetaan Aksesibilitas SMAN Kabupaten Brebes</title>
+<style>
+:root{--navy:#17324d;--blue:#315f85;--gold:#c59b4a;--ink:#1d2935;--muted:#687787;--line:#dfe6ec;--panel:rgba(255,255,255,.97)}
+*{box-sizing:border-box}
+html,body,#map{width:100%;height:100%;padding:0;margin:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+#map{position:fixed;inset:0;background:#e8edf1}
+.app-header{position:fixed;z-index:1200;top:18px;left:18px;display:flex;align-items:center;gap:13px;max-width:min(560px,calc(100vw - 36px));padding:14px 19px;background:var(--panel);border:1px solid rgba(255,255,255,.8);border-radius:13px;box-shadow:0 8px 28px rgba(17,37,56,.18);backdrop-filter:blur(12px)}
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;letter-spacing:-1px}
+.header-copy{min-width:0}
+.header-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.header-title{font-size:17px;line-height:1.2;font-weight:750;color:var(--navy);margin:0}
+.header-subtitle{font-size:11px;color:var(--muted);margin-top:5px}
+.map-panel{position:fixed;z-index:1200;top:112px;left:18px;width:320px;max-height:calc(100vh - 132px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.8);border-radius:13px;box-shadow:0 8px 28px rgba(17,37,56,.17);backdrop-filter:blur(12px)}
+.panel-section{padding:16px 17px;border-bottom:1px solid var(--line)}
+.panel-section:last-child{border-bottom:0}
+.section-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;color:var(--navy);margin:0 0 12px}
+.section-icon{width:25px;height:25px;border-radius:7px;background:#edf3f7;color:var(--blue);display:grid;place-items:center;font-size:14px}
+.search-wrap{display:flex;align-items:center;gap:8px;padding:0 11px;border:1px solid #cfd9e2;border-radius:8px;background:#fff;height:42px}
+.search-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,95,133,.12)}
+.search-wrap input{width:100%;min-width:0;border:0;outline:0;font-size:12px;color:var(--ink);background:transparent}
+.search-btn{border:0;border-radius:7px;background:var(--navy);color:white;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer;margin-top:8px;width:100%}
+.search-btn:hover{background:var(--blue)}
+.panel-note{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.layer-list{display:grid;gap:11px}
+.layer-item{display:flex;align-items:center;gap:10px;font-size:12px;color:#334453;cursor:pointer}
+.layer-item input{accent-color:var(--blue);width:15px;height:15px;margin:0}
+.layer-swatch{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center}
+.swatch-school{width:11px;height:11px;border-radius:50%;background:#f2c14e;border:2px solid #fff;box-shadow:0 0 0 1px #805d1c}
+.swatch-halte{width:10px;height:10px;border-radius:2px;background:#3e9b86;border:1px solid white;box-shadow:0 0 0 1px #267766}
+.swatch-road{width:18px;height:3px;background:#fff;border-top:2px solid #df7657}
+.swatch-admin{width:15px;height:15px;border:1px solid #fff;background:rgba(68,123,164,.35);outline:1px solid #447ba4}
+.swatch-photo{font-size:14px}
+.legend-caption{font-size:10px;color:var(--muted);line-height:1.5;margin-top:11px}
+.map-credit{position:fixed;z-index:900;bottom:12px;right:14px;background:rgba(255,255,255,.9);border-radius:5px;padding:5px 8px;font-size:10px;color:#51606e;box-shadow:0 2px 8px #0002;pointer-events:none}
+.map-tip{position:fixed;z-index:850;right:14px;top:18px;background:rgba(23,50,77,.91);color:#fff;border-radius:8px;padding:9px 12px;font-size:11px;box-shadow:0 4px 16px #0002}
+.leaflet-control-zoom,.leaflet-control-locate,.leaflet-control-measure,.leaflet-control-layers,.leaflet-control-search{border:0!important;box-shadow:0 3px 13px rgba(17,37,56,.18)!important;border-radius:9px!important;overflow:hidden}
+.leaflet-control-zoom a{color:var(--navy)!important;border-color:#e1e7ed!important}
+.leaflet-control-layers{border:1px solid var(--line)!important;background:#fff!important}
+.leaflet-control-layers-toggle{width:36px!important;height:36px!important}
+.leaflet-popup-content-wrapper{border-radius:12px!important;box-shadow:0 8px 28px #10283c33!important}
+.leaflet-popup-content{margin:14px 16px!important;font-size:12px;line-height:1.5;min-width:150px}
+.leaflet-popup-content table{border-collapse:collapse;width:100%}
+.leaflet-popup-content td,.leaflet-popup-content th{padding:5px 7px;border-bottom:1px solid #e8edf1;text-align:left}
+.leaflet-popup-content th{font-weight:700;color:var(--navy);width:36%}
+.leaflet-popup-content img{max-width:240px!important;max-height:180px!important;object-fit:cover;border-radius:7px;margin-top:5px}
+.leaflet-control-search .search-button{background-color:#fff!important}
+@media(max-width:680px){
+ .app-header{top:10px;left:10px;right:10px;max-width:none;padding:10px 12px}
+ .brand-mark{width:36px;height:36px;flex-basis:36px}
+ .header-title{font-size:14px}.header-subtitle{font-size:10px}
+ .map-panel{left:10px;top:auto;bottom:14px;width:min(300px,calc(100vw - 20px));max-height:44vh}
+ .panel-section{padding:12px 13px}
+ .map-tip{display:none}
+}
+
+/* penyesuaian untuk layer Aksesibilitas */
+.swatch-halte{background:none;border:0;box-shadow:none;width:18px;height:18px}
+.swatch-halte img,.swatch-school img{width:18px;height:18px;display:block}
+.swatch-school{background:none;border:0;box-shadow:none;width:20px;height:20px}
+.swatch-zone{width:16px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.18)}
+.swatch-ring{width:16px;height:12px;border-radius:2px;background:transparent;border:2px solid}
+.swatch-line{width:19px;height:0;border-top:3px solid}
+.layer-children{display:grid;gap:8px;margin:8px 0 0 25px;padding-left:10px;border-left:2px solid #e3eaf0}
+.layer-parent{font-weight:700;color:var(--navy)}
+.layer-item.is-off{opacity:.45}
+.legend-block{display:block}
+.layer-list{gap:10px}
+.compass{position:fixed;z-index:850;right:14px;top:64px;width:84px;height:84px;filter:drop-shadow(0 4px 12px rgba(17,37,56,.22));pointer-events:none}
+@media(max-width:680px){.compass{top:78px;right:10px;width:64px;height:64px}.compass svg{width:64px;height:64px}}
+.legend-group{margin-top:6px!important;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:2px 0 -3px}
+.leaflet-control-layers,.leaflet-photon,.leaflet-control-search,.photon-autocomplete{display:none!important}
+.leaflet-top.leaflet-left{top:auto;left:auto}
+.leaflet-bottom.leaflet-right{bottom:34px;right:4px}
+.map-panel::-webkit-scrollbar{width:6px}.map-panel::-webkit-scrollbar-thumb{background:#c9d3dc;border-radius:6px}
+.app-header{top:0;left:0;right:0;max-width:none;border-radius:0 0 14px 14px;padding:14px 28px;justify-content:space-between;gap:28px}
+.header-desc{margin:0;max-width:640px;font-size:12px;line-height:1.55;color:#4a5a69;border-left:3px solid var(--gold);padding-left:16px}
+.header-desc .c-g{color:#2f8f2f}.header-desc .c-r{color:#c8202a}
+.map-panel{top:100px;max-height:calc(100vh - 116px)}
+.map-tip{top:112px}.compass{top:158px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#f3f7fa;border-radius:9px;padding:9px 6px;text-align:center}
+.stat b{display:block;font-size:16px;color:var(--navy)}.stat span{font-size:9.5px;color:var(--muted)}
+.chart-title{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:9px}
+.bar-chart{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:82px 1fr 46px;align-items:center;gap:8px;font-size:11px;color:#334453}
+.bar-track{height:14px;background:#eef2f6;border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;width:0;transition:width .8s ease}
+.bar-val{text-align:right;font-weight:700;color:var(--navy)}
+@media(max-width:680px){
+ .app-header{padding:10px 14px;border-radius:0 0 12px 12px}.header-desc{display:none}
+ .map-tip{display:none}.compass{top:84px}
+ .map-panel{top:auto}
+}
+</style>
+    </head>
+    <body class="">
+<div id="map"></div>
+<div class="app-header">
+  <div class="header-copy">
+    <div class="header-eyebrow">Sistem Informasi Geografis</div>
+    <h1 class="header-title">Pemetaan Aksesibilitas SMAN</h1>
+    <div class="header-subtitle">Kabupaten Brebes · Jawa Tengah</div>
+  </div>
+  <p class="header-desc">Peta ini menampilkan tingkat keterjangkauan SMA Negeri di Kabupaten Brebes berdasarkan jarak dari titik sekolah. Warna <b class="c-g">hijau</b> menunjukkan wilayah paling dekat (0–3 km), sedangkan <b class="c-r">merah</b> menunjukkan wilayah paling jauh (lebih dari 10 km). Grafik pada panel kiri meringkas porsi luas tiap kelas.</p>
+</div>
+<aside class="map-panel" aria-label="Panel peta">
+  <section class="panel-section">
+    <h2 class="section-title"><span class="section-icon">⌕</span> Cari Sekolah</h2>
+    <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="schoolSearch" type="search" placeholder="Masukkan nama SMA..." autocomplete="off"></div>
+    <button class="search-btn" id="searchSchoolBtn" type="button">Temukan Lokasi</button>
+    <p class="panel-note">Cari nama sekolah untuk memusatkan peta pada lokasi yang dipilih.</p>
+    <div id="searchMessage" class="panel-note" role="status"></div>
+  </section>
+  <section class="panel-section">
+    <h2 class="section-title"><span class="section-icon">▥</span> Grafik Keterjangkauan</h2>
+    <div class="stat-row"><div class="stat"><b id="statSMA">–</b><span>SMA Negeri</span></div><div class="stat"><b id="statHalte">–</b><span>Halte</span></div><div class="stat"><b id="statArea">–</b><span>Luas (km²)</span></div></div>
+    <div class="chart-title">Klasifikasi luas wilayah menurut jarak ke SMA</div>
+    <div id="accChart" class="bar-chart"></div>
+    <p class="panel-note">Semakin besar warna hijau, semakin banyak wilayah yang dekat dengan SMA. Dihitung dari data layer Keterjangkauan Brebes.</p>
+  </section>
+  <section class="panel-section">
+    <h2 class="section-title"><span class="section-icon">◈</span> Legenda</h2>
+    <div class="layer-list">
+      <label class="layer-item "><input type="checkbox" id="toggleSchool" checked><span class="layer-swatch"><span class="swatch-school"><img src="markers/TitikSMA_6.svg" alt=""></span></span>Titik SMA Negeri</label>
+      <label class="layer-item "><input type="checkbox" id="toggleHalte" checked><span class="layer-swatch"><span class="swatch-halte"><img src="markers/TitikHalte_5.svg" alt=""></span></span>Titik Halte</label>
+      <div class="legend-block"><label class="layer-item layer-parent"><input type="checkbox" id="toggleRoad" checked><span class="layer-swatch"><span class="swatch-road"></span></span>Jaringan Jalan</label><div class="layer-children"><label class="layer-item "><input type="checkbox" id="road0" checked data-layer="Jalan_4" data-key="REMARK" data-val="Jalan Arteri"><span class="layer-swatch"><span class="swatch-line" style="border-top-width:4px;border-color:rgba(188,22,23,1)"></span></span>Jalan Arteri</label><label class="layer-item "><input type="checkbox" id="road1" checked data-layer="Jalan_4" data-key="REMARK" data-val="Jalan Tol Dua Jalur Dengan Pemisah Fisik"><span class="layer-swatch"><span class="swatch-line" style="border-top-width:3px;border-color:rgba(222,69,0,1)"></span></span>Jalan Tol</label><label class="layer-item "><input type="checkbox" id="road2" checked data-layer="Jalan_4" data-key="REMARK" data-val="Jalan Lokal"><span class="layer-swatch"><span class="swatch-line" style="border-top-width:1px;border-color:rgba(5,3,8,1)"></span></span>Jalan Lokal</label><label class="layer-item "><input type="checkbox" id="road3" checked data-layer="Jalan_4" data-key="REMARK" data-val="Jalan Setapak"><span class="layer-swatch"><span class="swatch-line" style="border-top-width:1px;border-color:rgba(218,6,67,1)"></span></span>Jalan Setapak</label><label class="layer-item "><input type="checkbox" id="road4" checked data-layer="Jalan_4" data-key="REMARK" data-val="Jalan Lain"><span class="layer-swatch"><span class="swatch-line" style="border-top-width:1px;border-color:rgba(218,6,67,1)"></span></span>Jalan Lain</label></div></div>
+      <div class="legend-block"><label class="layer-item layer-parent"><input type="checkbox" id="toggleAccess" checked><span class="layer-swatch"><span class="swatch-ring" style="border-color:#ed8a19"></span></span>Garis Aksesibilitas SMAN</label><div class="layer-children"><label class="layer-item "><input type="checkbox" id="acc0" checked data-layer="AksesibilitasSMA_3" data-key="layer" data-val="Keterjagkauan Brebes — 0-3 km"><span class="layer-swatch"><span class="swatch-ring" style="border-color:rgba(237,138,25,1)"></span></span>0 – 3 km</label><label class="layer-item "><input type="checkbox" id="acc1" checked data-layer="AksesibilitasSMA_3" data-key="layer" data-val="Keterjagkauan Brebes — 3-5 km"><span class="layer-swatch"><span class="swatch-ring" style="border-color:rgba(103,225,59,1)"></span></span>3 – 5 km</label><label class="layer-item "><input type="checkbox" id="acc2" checked data-layer="AksesibilitasSMA_3" data-key="layer" data-val="Keterjagkauan Brebes — 5-10 km"><span class="layer-swatch"><span class="swatch-ring" style="border-color:rgba(55,205,195,1)"></span></span>5 – 10 km</label><label class="layer-item "><input type="checkbox" id="acc3" checked data-layer="AksesibilitasSMA_3" data-key="layer" data-val="lebih dari sepuluh 10 km"><span class="layer-swatch"><span class="swatch-ring" style="border-color:rgba(221,41,158,1)"></span></span>Lebih dari 10 km</label></div></div>
+      <div class="legend-block"><label class="layer-item layer-parent"><input type="checkbox" id="toggleZone" checked><span class="layer-swatch"><span class="swatch-zone" style="background:#6acb4f"></span></span>Aksesibilitas SMAN</label><div class="layer-children"><label class="layer-item "><input type="checkbox" id="zone0" checked data-layer="keterjangkauanbrebes_2" data-key="layer" data-val="Keterjagkauan Brebes — 0-3 km"><span class="layer-swatch"><span class="swatch-zone" style="background:rgba(106,203,79,1)"></span></span>0 – 3 km</label><label class="layer-item "><input type="checkbox" id="zone1" checked data-layer="keterjangkauanbrebes_2" data-key="layer" data-val="Keterjagkauan Brebes — 3-5 km"><span class="layer-swatch"><span class="swatch-zone" style="background:rgba(255,234,70,1)"></span></span>3 – 5 km</label><label class="layer-item "><input type="checkbox" id="zone2" checked data-layer="keterjangkauanbrebes_2" data-key="layer" data-val="Keterjagkauan Brebes — 5-10 km"><span class="layer-swatch"><span class="swatch-zone" style="background:rgba(255,127,0,1)"></span></span>5 – 10 km</label><label class="layer-item "><input type="checkbox" id="zone3" checked data-layer="keterjangkauanbrebes_2" data-key="layer" data-val="lebih dari sepuluh 10 km"><span class="layer-swatch"><span class="swatch-zone" style="background:rgba(227,26,28,1)"></span></span>Lebih dari 10 km</label></div></div>
+      <label class="layer-item "><input type="checkbox" id="toggleRegency" checked><span class="layer-swatch"><span class="swatch-admin"></span></span>Batas Kabupaten Brebes</label>
+    </div>
+    <p class="legend-caption">Centang/hapus centang pada legenda untuk menampilkan atau menyembunyikan layer maupun kelasnya. Klik objek pada peta untuk membuka atribut. Peta dasar: Esri World Imagery.</p>
+  </section>
+</aside>
+<div class="compass" aria-label="Arah mata angin" title="Arah mata angin">
+  <svg viewBox="0 0 100 100" width="84" height="84" role="img">
+    <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.96)" stroke="#dfe6ec" stroke-width="2"/>
+    <circle cx="50" cy="50" r="33" fill="none" stroke="#c9d3dc" stroke-width="1" stroke-dasharray="2 3"/>
+    <path d="M50 14 L58 50 L50 44 L42 50 Z" fill="#17324d"/>
+    <path d="M50 86 L58 50 L50 56 L42 50 Z" fill="#c9d3dc"/>
+    <path d="M14 50 L50 42 L44 50 L50 58 Z" fill="#c9d3dc"/>
+    <path d="M86 50 L50 42 L56 50 L50 58 Z" fill="#c9d3dc"/>
+    <circle cx="50" cy="50" r="3.5" fill="#c59b4a"/>
+    <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#17324d">
+      <text x="50" y="12" fill="#c59b4a">U</text><text x="50" y="97">S</text><text x="8" y="54">B</text><text x="93" y="54">T</text>
+    </g>
+  </svg>
+</div>
+<div class="map-tip">Peta interaktif · Basemap citra satelit</div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/L.Control.Locate.min.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet.photon.js"></script>
+        <script src="js/leaflet-measure.js"></script>
+        <script src="data/KabupatenBrebes_1.js"></script>
+        <script src="data/keterjangkauanbrebes_2.js"></script>
+        <script src="data/AksesibilitasSMA_3.js"></script>
+        <script src="data/Jalan_4.js"></script>
+        <script src="data/TitikHalte_5.js"></script>
+        <script src="data/TitikSMA_6.js"></script>
+        <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString' || e.target.feature.geometry.type === 'MultiLineString') {
+              highlightLayer.setStyle({
+                color: 'rgba(251, 154, 153, 1.00)',
+              });
+            } else {
+              highlightLayer.setStyle({
+                fillColor: 'rgba(251, 154, 153, 1.00)',
+                fillOpacity: 1
+              });
+            }
+        }
+        var map = L.map('map', {
+            zoomControl:false, maxZoom:28, minZoom:1
+        }).fitBounds([[-7.214960799752621,107.78963344883748],[-6.618850352546806,108.97812865295408]]);
+        var hash = new L.Hash(map);
+        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        // remove popup's row if "visible-with-data"
+        function removeEmptyRowsFromPopupContent(content, feature) {
+         var tempDiv = document.createElement('div');
+         tempDiv.innerHTML = content;
+         var rows = tempDiv.querySelectorAll('tr');
+         for (var i = 0; i < rows.length; i++) {
+             var td = rows[i].querySelector('td.visible-with-data');
+             var key = td ? td.id : '';
+             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
+                 rows[i].parentNode.removeChild(rows[i]);
+             }
+         }
+         return tempDiv.innerHTML;
+        }
+        // modify popup if contains media
+        function addClassToPopupIfMedia(content, popup) {
+            var tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            var imgTd = tempDiv.querySelector('td img');
+            if (imgTd) {
+                var src = imgTd.getAttribute('src');
+                if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
+                    popup._contentNode.classList.add('media');
+                    var img = popup._contentNode.querySelector('td img');
+                    if (img) {
+                        // If already loaded (cache), update immediately
+                        if (img.complete && img.naturalHeight > 0) {
+                            popup.update();
+                        } else {
+                            img.addEventListener('load', function() {
+                                popup.update();
+                            });
+                            img.addEventListener('error', function() {
+                                popup.update();
+                            });
+                        }
+                    }
+                } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
+                    var audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = src;
+                    imgTd.parentNode.replaceChild(audio, imgTd);
+                    popup._contentNode.classList.add('media');
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {
+                    var video = document.createElement('video');
+                    video.controls = true;
+                    video.src = src;
+                    video.style.width = "400px";
+                    video.style.height = "300px";
+                    video.style.maxHeight = "60vh";
+                    video.style.maxWidth = "60vw";
+                    imgTd.parentNode.replaceChild(video, imgTd);
+                    popup._contentNode.classList.add('media');
+                    // Aggiorna il popup quando il video carica i metadati
+                    video.addEventListener('loadedmetadata', function() {
+                        popup.update();
+                    });
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else {
+                    popup._contentNode.classList.remove('media');
+                }
+            } else {
+                popup._contentNode.classList.remove('media');
+            }
+        }
+        var zoomControl = L.control.zoom({
+            position: 'bottomright'
+        }).addTo(map);
+        L.control.locate({position: 'bottomright', locateOptions: {maxZoom: 19}}).addTo(map);
+        var measureControl = new L.Control.Measure({
+            position: 'bottomright',
+            primaryLengthUnit: 'feet',
+            secondaryLengthUnit: 'miles',
+            primaryAreaUnit: 'sqfeet',
+            secondaryAreaUnit: 'acres'
+        });
+        measureControl.addTo(map);
+        var mt = document.getElementsByClassName('leaflet-control-measure-toggle')[0];
+        mt.innerHTML = '';
+        mt.className += ' fas fa-ruler';
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+        }
+        map.createPane('pane_ESRISatellite_0');
+        map.getPane('pane_ESRISatellite_0').style.zIndex = 400;
+        var layer_ESRISatellite_0 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_ESRISatellite_0',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 20
+        });
+        layer_ESRISatellite_0;
+        map.addLayer(layer_ESRISatellite_0);
+        function pop_KabupatenBrebes_1(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Kecamatan: </th>\
+                        <td>' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kepadatan Penduduk:</th>\
+                        <td>' + (feature.properties['Kepadatan_Penduduk'] !== null ? autolinker.link(String(feature.properties['Kepadatan_Penduduk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_KabupatenBrebes_1_0() {
+            return {
+                pane: 'pane_KabupatenBrebes_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_KabupatenBrebes_1');
+        map.getPane('pane_KabupatenBrebes_1').style.zIndex = 401;
+        map.getPane('pane_KabupatenBrebes_1').style['mix-blend-mode'] = 'normal';
+        var layer_KabupatenBrebes_1 = new L.geoJson(json_KabupatenBrebes_1, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_KabupatenBrebes_1',
+            layerName: 'layer_KabupatenBrebes_1',
+            pane: 'pane_KabupatenBrebes_1',
+            onEachFeature: pop_KabupatenBrebes_1,
+            style: style_KabupatenBrebes_1_0,
+        });
+        bounds_group.addLayer(layer_KabupatenBrebes_1);
+        map.addLayer(layer_KabupatenBrebes_1);
+        function pop_keterjangkauanbrebes_2(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nama'] !== null ? autolinker.link(String(feature.properties['nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['deskripsi'] !== null ? autolinker.link(String(feature.properties['deskripsi']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['type'] !== null ? autolinker.link(String(feature.properties['type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['start'] !== null ? autolinker.link(String(feature.properties['start']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? autolinker.link(String(feature.properties['FCODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? autolinker.link(String(feature.properties['METADATA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? autolinker.link(String(feature.properties['SRS_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ARHRJL'] !== null ? autolinker.link(String(feature.properties['ARHRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AUTRJL'] !== null ? autolinker.link(String(feature.properties['AUTRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FGSRJL'] !== null ? autolinker.link(String(feature.properties['FGSRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JARRJL'] !== null ? autolinker.link(String(feature.properties['JARRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JPARJL'] !== null ? autolinker.link(String(feature.properties['JPARJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLLRJL'] !== null ? autolinker.link(String(feature.properties['KLLRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KONRJL'] !== null ? autolinker.link(String(feature.properties['KONRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KPMSTR'] !== null ? autolinker.link(String(feature.properties['KPMSTR']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKONOF'] !== null ? autolinker.link(String(feature.properties['LKONOF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSBSP'] !== null ? autolinker.link(String(feature.properties['LKSBSP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSRTA'] !== null ? autolinker.link(String(feature.properties['LKSRTA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LLHRRT'] !== null ? autolinker.link(String(feature.properties['LLHRRT']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LOCRJL'] !== null ? autolinker.link(String(feature.properties['LOCRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRBHJ'] !== null ? autolinker.link(String(feature.properties['LBRBHJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRJLN'] !== null ? autolinker.link(String(feature.properties['LBRJLN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MATRJL'] !== null ? autolinker.link(String(feature.properties['MATRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDRJL'] !== null ? autolinker.link(String(feature.properties['MEDRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SPCRJL'] !== null ? autolinker.link(String(feature.properties['SPCRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['STARJL'] !== null ? autolinker.link(String(feature.properties['STARJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TOLRJL'] !== null ? autolinker.link(String(feature.properties['TOLRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['UTKRJL'] !== null ? autolinker.link(String(feature.properties['UTKRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VLCPRT'] !== null ? autolinker.link(String(feature.properties['VLCPRT']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WLYRJL'] !== null ? autolinker.link(String(feature.properties['WLYRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TGL_SK'] !== null ? autolinker.link(String(feature.properties['TGL_SK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JLNLYG'] !== null ? autolinker.link(String(feature.properties['JLNLYG']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLSRJL'] !== null ? autolinker.link(String(feature.properties['KLSRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? autolinker.link(String(feature.properties['SHAPE_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_keterjangkauanbrebes_2_0(feature) {
+            switch(String(feature.properties['layer'])) {
+                case 'Keterjagkauan Brebes — 0-3 km':
+                    return {
+                pane: 'pane_keterjangkauanbrebes_2',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(106,203,79,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Keterjagkauan Brebes — 3-5 km':
+                    return {
+                pane: 'pane_keterjangkauanbrebes_2',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,234,70,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Keterjagkauan Brebes — 5-10 km':
+                    return {
+                pane: 'pane_keterjangkauanbrebes_2',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,127,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'lebih dari sepuluh 10 km':
+                    return {
+                pane: 'pane_keterjangkauanbrebes_2',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(227,26,28,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_keterjangkauanbrebes_2');
+        map.getPane('pane_keterjangkauanbrebes_2').style.zIndex = 402;
+        map.getPane('pane_keterjangkauanbrebes_2').style['mix-blend-mode'] = 'normal';
+        var layer_keterjangkauanbrebes_2 = new L.geoJson(json_keterjangkauanbrebes_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_keterjangkauanbrebes_2',
+            layerName: 'layer_keterjangkauanbrebes_2',
+            pane: 'pane_keterjangkauanbrebes_2',
+            onEachFeature: pop_keterjangkauanbrebes_2,
+            style: style_keterjangkauanbrebes_2_0,
+        });
+        bounds_group.addLayer(layer_keterjangkauanbrebes_2);
+        map.addLayer(layer_keterjangkauanbrebes_2);
+        function pop_AksesibilitasSMA_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_AksesibilitasSMA_3_0(feature) {
+            switch(String(feature.properties['layer'])) {
+                case 'Keterjagkauan Brebes — 0-3 km':
+                    return {
+                pane: 'pane_AksesibilitasSMA_3',
+                opacity: 1,
+                color: 'rgba(237,138,25,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Keterjagkauan Brebes — 3-5 km':
+                    return {
+                pane: 'pane_AksesibilitasSMA_3',
+                opacity: 1,
+                color: 'rgba(103,225,59,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Keterjagkauan Brebes — 5-10 km':
+                    return {
+                pane: 'pane_AksesibilitasSMA_3',
+                opacity: 1,
+                color: 'rgba(55,205,195,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'lebih dari sepuluh 10 km':
+                    return {
+                pane: 'pane_AksesibilitasSMA_3',
+                opacity: 1,
+                color: 'rgba(221,41,158,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_AksesibilitasSMA_3');
+        map.getPane('pane_AksesibilitasSMA_3').style.zIndex = 403;
+        map.getPane('pane_AksesibilitasSMA_3').style['mix-blend-mode'] = 'normal';
+        var layer_AksesibilitasSMA_3 = new L.geoJson(json_AksesibilitasSMA_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_AksesibilitasSMA_3',
+            layerName: 'layer_AksesibilitasSMA_3',
+            pane: 'pane_AksesibilitasSMA_3',
+            onEachFeature: pop_AksesibilitasSMA_3,
+            style: style_AksesibilitasSMA_3_0,
+        });
+        bounds_group.addLayer(layer_AksesibilitasSMA_3);
+        map.addLayer(layer_AksesibilitasSMA_3);
+        function pop_Jalan_4(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Jalan_4_0(feature) {
+            switch(String(feature.properties['REMARK'])) {
+                case 'Jalan Arteri':
+                    return {
+                pane: 'pane_Jalan_4',
+                opacity: 1,
+                color: 'rgba(188,22,23,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 6.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Jalan Tol Dua Jalur Dengan Pemisah Fisik':
+                    return {
+                pane: 'pane_Jalan_4',
+                opacity: 1,
+                color: 'rgba(222,69,0,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 4.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Jalan Lokal':
+                    return {
+                pane: 'pane_Jalan_4',
+                opacity: 1,
+                color: 'rgba(5,3,8,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Jalan Setapak':
+                    return {
+                pane: 'pane_Jalan_4',
+                opacity: 1,
+                color: 'rgba(218,6,67,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Jalan Lain':
+                    return {
+                pane: 'pane_Jalan_4',
+                opacity: 1,
+                color: 'rgba(218,6,67,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Jalan_4');
+        map.getPane('pane_Jalan_4').style.zIndex = 404;
+        map.getPane('pane_Jalan_4').style['mix-blend-mode'] = 'normal';
+        var layer_Jalan_4 = new L.geoJson(json_Jalan_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Jalan_4',
+            layerName: 'layer_Jalan_4',
+            pane: 'pane_Jalan_4',
+            onEachFeature: pop_Jalan_4,
+            style: style_Jalan_4_0,
+        });
+        bounds_group.addLayer(layer_Jalan_4);
+        map.addLayer(layer_Jalan_4);
+        function pop_TitikHalte_5(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nama'] !== null ? autolinker.link(String(feature.properties['nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['deskripsi'] !== null ? autolinker.link(String(feature.properties['deskripsi']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Foto Halte'] !== null ? '<img src="images/' + String(feature.properties['Foto Halte']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_TitikHalte_5_0() {
+            return {
+                pane: 'pane_TitikHalte_5',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/TitikHalte_5.svg',
+            iconSize: [21.279999999999998, 21.279999999999998]
+        }),
+                interactive: true,
+            }
+        }
+        map.createPane('pane_TitikHalte_5');
+        map.getPane('pane_TitikHalte_5').style.zIndex = 405;
+        map.getPane('pane_TitikHalte_5').style['mix-blend-mode'] = 'normal';
+        var layer_TitikHalte_5 = new L.geoJson(json_TitikHalte_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_TitikHalte_5',
+            layerName: 'layer_TitikHalte_5',
+            pane: 'pane_TitikHalte_5',
+            onEachFeature: pop_TitikHalte_5,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_TitikHalte_5_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_TitikHalte_5);
+        map.addLayer(layer_TitikHalte_5);
+        function pop_TitikSMA_6(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nama'] !== null ? autolinker.link(String(feature.properties['nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['deskripsi'] !== null ? autolinker.link(String(feature.properties['deskripsi']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Photo'] !== null ? '<img src="images/' + String(feature.properties['Photo']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_TitikSMA_6_0() {
+            return {
+                pane: 'pane_TitikSMA_6',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/TitikSMA_6.svg',
+            iconSize: [32.796166, 32.796166]
+        }),
+                interactive: true,
+            }
+        }
+        map.createPane('pane_TitikSMA_6');
+        map.getPane('pane_TitikSMA_6').style.zIndex = 406;
+        map.getPane('pane_TitikSMA_6').style['mix-blend-mode'] = 'normal';
+        var layer_TitikSMA_6 = new L.geoJson(json_TitikSMA_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_TitikSMA_6',
+            layerName: 'layer_TitikSMA_6',
+            pane: 'pane_TitikSMA_6',
+            onEachFeature: pop_TitikSMA_6,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_TitikSMA_6_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_TitikSMA_6);
+        map.addLayer(layer_TitikSMA_6);
+        const url = {"Nominatim OSM": "https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&",
+        "France BAN": "https://api-adresse.data.gouv.fr/search/?"}
+        var photonControl = L.control.photon({
+            url: url["Nominatim OSM"],
+            feedbackLabel: '',
+            position: 'topleft',
+            includePosition: true,
+            initial: true,
+            // resultsHandler: myHandler,
+        }).addTo(map);
+        photonControl._container.childNodes[0].style.borderRadius="10px"
+        // Create a variable to store the geoJSON data
+        var x = null;
+        // Create a variable to store the marker
+        var marker = null;
+        // Add an event listener to the Photon control to create a marker from the returned geoJSON data
+        var z = null;
+        photonControl.on('selected', function(e) {
+            console.log(photonControl.search.resultsContainer);
+            if (x != null) {
+                map.removeLayer(obj3.marker);
+                map.removeLayer(x);
+            }
+            obj2.gcd = e.choice;
+            x = L.geoJSON(obj2.gcd).addTo(map);
+            var label = typeof obj2.gcd.properties.label === 'undefined' ? obj2.gcd.properties.display_name : obj2.gcd.properties.label;
+            obj3.marker = L.marker(x.getLayers()[0].getLatLng()).bindPopup(label).addTo(map);
+            map.setView(x.getLayers()[0].getLatLng(), 17);
+            z = typeof e.choice.properties.label === 'undefined'? e.choice.properties.display_name : e.choice.properties.label;
+            console.log(e);
+            e.target.input.value = z;
+        });
+        var search = document.getElementsByClassName("leaflet-photon leaflet-control")[0];
+        search.classList.add("leaflet-control-search")
+        search.style.display = "flex";
+        search.style.backgroundColor="rgba(255,255,255,0.5)" 
+
+        // Create the new button element
+        var button = document.createElement("div");
+        button.id = "gcd-button-control";
+        button.className = "gcd-gl-btn fa fa-search search-button";
+
+        // Insert the button at the beginning of the search control
+        search.insertBefore(button, search.firstChild);
+        last = search.lastChild;
+        last.style.display = "none";
+        button.addEventListener("click", function (e) {
+            if (last.style.display === "none") {
+                last.style.display = "block";
+            } else {
+                last.style.display = "none";
+            }
+        });
+        var overlaysTree = [
+            {label: '<img src="legend/TitikSMA_6.png" /> Titik SMA', layer: layer_TitikSMA_6},
+            {label: '<img src="legend/TitikHalte_5.png" /> Titik Halte', layer: layer_TitikHalte_5},
+            {label: 'Jalan <br /><table><tr><td style="text-align: center;"><img src="legend/Jalan_4_JalanArteri0.png" /></td><td>Jalan Arteri</td></tr><tr><td style="text-align: center;"><img src="legend/Jalan_4_JalanTolDuaJalurDenganPemisahFisik1.png" /></td><td>Jalan Tol Dua Jalur Dengan Pemisah Fisik</td></tr><tr><td style="text-align: center;"><img src="legend/Jalan_4_JalanLokal2.png" /></td><td>Jalan Lokal</td></tr><tr><td style="text-align: center;"><img src="legend/Jalan_4_JalanSetapak3.png" /></td><td>Jalan Setapak</td></tr><tr><td style="text-align: center;"><img src="legend/Jalan_4_JalanLain4.png" /></td><td>Jalan Lain</td></tr></table>', layer: layer_Jalan_4},
+            {label: 'Aksesibilitas SMA<br /><table><tr><td style="text-align: center;"><img src="legend/AksesibilitasSMA_3_KeterjagkauanBrebes03km0.png" /></td><td>Keterjagkauan Brebes — 0-3 km</td></tr><tr><td style="text-align: center;"><img src="legend/AksesibilitasSMA_3_KeterjagkauanBrebes35km1.png" /></td><td>Keterjagkauan Brebes — 3-5 km</td></tr><tr><td style="text-align: center;"><img src="legend/AksesibilitasSMA_3_KeterjagkauanBrebes510km2.png" /></td><td>Keterjagkauan Brebes — 5-10 km</td></tr><tr><td style="text-align: center;"><img src="legend/AksesibilitasSMA_3_lebihdarisepuluh10km3.png" /></td><td>lebih dari sepuluh 10 km</td></tr></table>', layer: layer_AksesibilitasSMA_3},
+            {label: 'keterjangkauan  brebes<br /><table><tr><td style="text-align: center;"><img src="legend/keterjangkauanbrebes_2_KeterjagkauanBrebes03km0.png" /></td><td>Keterjagkauan Brebes — 0-3 km</td></tr><tr><td style="text-align: center;"><img src="legend/keterjangkauanbrebes_2_KeterjagkauanBrebes35km1.png" /></td><td>Keterjagkauan Brebes — 3-5 km</td></tr><tr><td style="text-align: center;"><img src="legend/keterjangkauanbrebes_2_KeterjagkauanBrebes510km2.png" /></td><td>Keterjagkauan Brebes — 5-10 km</td></tr><tr><td style="text-align: center;"><img src="legend/keterjangkauanbrebes_2_lebihdarisepuluh10km3.png" /></td><td>lebih dari sepuluh 10 km</td></tr></table>', layer: layer_keterjangkauanbrebes_2},
+            {label: '<img src="legend/KabupatenBrebes_1.png" /> Kabupaten Brebes', layer: layer_KabupatenBrebes_1},
+            {label: "ESRI Satellite", layer: layer_ESRISatellite_0, radioGroup: 'bm' },]
+        var lay = L.control.layers.tree(null, overlaysTree,{
+            //namedToggle: true,
+            //selectorBack: false,
+            //closedSymbol: '&#8862; &#x1f5c0;',
+            //openedSymbol: '&#8863; &#x1f5c1;',
+            //collapseAll: 'Collapse all',
+            //expandAll: 'Expand all',
+            collapsed: true,
+        });
+        lay.addTo(map);
+        setBounds();
+        var i = 0;
+        layer_KabupatenBrebes_1.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 9pt; font-family: \'Times New Roman\', sans-serif;">' + layer.feature.properties['NAMOBJ']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_KabupatenBrebes_1'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer_KabupatenBrebes_1]);
+        map.on("zoomend", function(){
+            resetLabels([layer_KabupatenBrebes_1]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_KabupatenBrebes_1]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_KabupatenBrebes_1]);
+        });
+        </script><ul class="photon-autocomplete"></ul>        
+<script>
+(function(){
+  function byId(id){return document.getElementById(id);}
+  function toggleLayer(id, layer){
+    var el=byId(id);
+    if(!el || !layer) return;
+    function sync(){ if(el.checked){ if(!map.hasLayer(layer)) map.addLayer(layer); } else { if(map.hasLayer(layer)) map.removeLayer(layer); } }
+    el.addEventListener('change',sync); sync();
+  }
+  toggleLayer('toggleSchool', window.layer_TitikSMA_6);
+  toggleLayer('toggleHalte', window.layer_TitikHalte_5);
+  toggleLayer('toggleRoad', window.layer_Jalan_4);
+  toggleLayer('toggleAccess', window.layer_AksesibilitasSMA_3);
+  toggleLayer('toggleZone', window.layer_keterjangkauanbrebes_2);
+  toggleLayer('toggleRegency', window.layer_KabupatenBrebes_1);
+
+  // Filter per kelas (checkbox anak pada legenda)
+  var hidden={};
+  function applyFilter(name){
+    var lyr=window['layer_'+name]; if(!lyr||!lyr.eachLayer) return;
+    var h=hidden[name]||{};
+    lyr.eachLayer(function(l){
+      var p=(l.feature&&l.feature.properties)||{}, el=l._path;
+      if(!el) return;
+      var off=Object.keys(h).some(function(k){return h[k]&&h[k].indexOf(String(p[k]))>-1;});
+      el.style.display=off?'none':'';
+      if(l.options) l.options.interactive=!off;
+    });
+  }
+  document.querySelectorAll('input[data-layer]').forEach(function(el){
+    var name=el.dataset.layer,key=el.dataset.key,val=el.dataset.val;
+    el.addEventListener('change',function(){
+      hidden[name]=hidden[name]||{};hidden[name][key]=hidden[name][key]||[];
+      var arr=hidden[name][key],i=arr.indexOf(val);
+      if(el.checked&&i>-1)arr.splice(i,1); else if(!el.checked&&i<0)arr.push(val);
+      applyFilter(name);
+      el.closest('.layer-item').classList.toggle('is-off',!el.checked);
+    });
+  });
+  ['Jalan_4','AksesibilitasSMA_3','keterjangkauanbrebes_2'].forEach(function(n){
+    var lyr=window['layer_'+n]; if(lyr) lyr.on('add',function(){setTimeout(function(){applyFilter(n);},0);});
+  });
+  // induk: abu-abukan anak saat layer dimatikan
+  document.querySelectorAll('.layer-parent input').forEach(function(p){
+    p.addEventListener('change',function(){
+      var kids=p.closest('.legend-block').querySelector('.layer-children');
+      kids.style.opacity=p.checked?'':'.4';kids.style.pointerEvents=p.checked?'':'none';
+    });
+  });
+  document.querySelectorAll('.layer-item input:not([data-layer])').forEach(function(el){
+    el.addEventListener('change',function(){el.closest('.layer-item').classList.toggle('is-off',!el.checked);});
+  });
+
+  // Grafik keterjangkauan (dihitung dari data layer)
+  try{
+    function ringArea(r){var R=6378137,a=0;for(var i=0;i<r.length-1;i++){var p=r[i],q=r[i+1];a+=(q[0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(q[1]*Math.PI/180));}return Math.abs(a*R*R/2);}
+    function polyArea(c){var t=ringArea(c[0]);for(var i=1;i<c.length;i++)t-=ringArea(c[i]);return t;}
+    function geomArea(g){if(!g)return 0;if(g.type==='Polygon')return polyArea(g.coordinates);if(g.type==='MultiPolygon')return g.coordinates.reduce(function(s,p){return s+polyArea(p);},0);return 0;}
+    var cls=[['Keterjagkauan Brebes — 0-3 km','0 – 3 km','#6acb4f'],['Keterjagkauan Brebes — 3-5 km','3 – 5 km','#ffea46'],['Keterjagkauan Brebes — 5-10 km','5 – 10 km','#ff7f00'],['lebih dari sepuluh 10 km','> 10 km','#e31a1c']];
+    var tot={},all=0;
+    json_keterjangkauanbrebes_2.features.forEach(function(f){var a=geomArea(f.geometry);var k=String(f.properties.layer);tot[k]=(tot[k]||0)+a;all+=a;});
+    var box=byId('accChart');
+    cls.forEach(function(c){var a=tot[c[0]]||0,pct=all?a/all*100:0;
+      var row=document.createElement('div');row.className='bar-row';
+      row.innerHTML='<span>'+c[1]+'</span><div class="bar-track"><div class="bar-fill" style="background:'+c[2]+'"></div></div><span class="bar-val">'+pct.toFixed(1)+'%</span>';
+      row.title=(a/1e6).toLocaleString('id',{maximumFractionDigits:1})+' km²';
+      box.appendChild(row);
+      setTimeout(function(){row.querySelector('.bar-fill').style.width=pct+'%';},80);});
+    byId('statArea').textContent=(all/1e6).toLocaleString('id',{maximumFractionDigits:0});
+    byId('statSMA').textContent=json_TitikSMA_6.features.length;
+    byId('statHalte').textContent=json_TitikHalte_5.features.length;
+  }catch(err){console.warn('Grafik tidak dapat dibuat:',err);}
+
+  function searchSchool(){
+    var input=byId('schoolSearch'), message=byId('searchMessage');
+    var query=(input.value||'').trim().toLocaleLowerCase('id');
+    if(!query){message.textContent='Ketik nama sekolah terlebih dahulu.';return;}
+    var found=null, layerGroup=window.layer_TitikSMA_6;
+    if(layerGroup && layerGroup.eachLayer){
+      layerGroup.eachLayer(function(layer){
+        var props=(layer.feature && layer.feature.properties)||{};
+        var name=String(props.nama || props.NAMA || props.NAMOBJ || '');
+        if(!found && name.toLocaleLowerCase('id').includes(query)) found={layer:layer,name:name};
+      });
+    }
+    if(found){
+      if(!map.hasLayer(layerGroup)){map.addLayer(layerGroup);byId('toggleSchool').checked=true;}
+      var ll=found.layer.getLatLng ? found.layer.getLatLng() : null;
+      if(ll){map.setView(ll,Math.max(map.getZoom(),15),{animate:true});if(found.layer.openPopup)found.layer.openPopup();}
+      message.textContent='Lokasi ditemukan: '+found.name;
+    }else{
+      message.textContent='Nama sekolah tidak ditemukan. Coba kata kunci yang lebih singkat.';
+    }
+  }
+  byId('searchSchoolBtn').addEventListener('click',searchSchool);
+  byId('schoolSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchSchool();});
+})();
+</script>
+        <script src="./custom_code/custom.js"></script>
+    
+
+</body></html>
